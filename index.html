@@ -366,17 +366,53 @@
 
     .chat-screen { flex-direction: column; justify-content: space-between; }
 
-    .chat-status-top {
-      text-align: center;
-      padding: 12px 16px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
+    .chat-banner {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .chat-status-top.disconnected { color: var(--danger); font-weight: 700; }
+    .peer-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .peer-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--secondary-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--secondary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .peer-name-line {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .peer-sub-line {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .peer-sub-line.disconnected {
+      color: var(--danger);
+      font-weight: 700;
+    }
 
     .partner-session-chip {
       display: inline-block;
@@ -385,8 +421,31 @@
       border-radius: 999px;
       background: var(--secondary-soft);
       color: var(--secondary);
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .chat-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mini-action-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 0.76rem;
       font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-action-btn.end-btn {
+      border-color: rgba(251, 113, 133, 0.45);
+      color: var(--danger);
+      background: rgba(251, 113, 133, 0.08);
     }
 
     .chat-messages {
@@ -401,10 +460,22 @@
       gap: 12px;
     }
 
+    .welcome-note {
+      align-self: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
     .msg-group {
       display: flex;
       flex-direction: column;
       max-width: 78%;
+      position: relative;
     }
 
     .msg-group.me { align-self: flex-end; align-items: flex-end; }
@@ -420,7 +491,6 @@
       font-size: 0.7rem;
       font-weight: 700;
       margin-bottom: 4px;
-      padding-inline: 7px;
     }
 
     .bubble {
@@ -444,10 +514,94 @@
       border-radius: 20px 20px 20px 5px;
     }
 
+    .msg-tools-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .react-trigger-btn, .unsend-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .unsend-btn:hover {
+      color: var(--danger);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+
+    .emoji-picker-bar {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .emoji-picker-bar.open {
+      display: inline-flex;
+    }
+
+    .emoji-choice-btn {
+      border: none;
+      background: transparent;
+      font-size: 0.92rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 999px;
+      transition: transform 0.12s ease;
+    }
+
+    .emoji-choice-btn:hover {
+      transform: scale(1.22);
+      background: var(--surface-2);
+    }
+
+    .reactions-display {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    .reaction-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .reaction-chip.active-mine {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .seen-label {
       font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 3px;
       padding: 0 5px;
     }
 
@@ -466,7 +620,8 @@
       max-width: 780px;
       margin: 0 auto;
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
     .input-row.hidden { display: none; }
@@ -480,6 +635,27 @@
       color: var(--text);
       font-size: 0.95rem;
       outline: none;
+      min-width: 0;
+    }
+
+    .backspace-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .backspace-btn:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
     }
 
     .send-circle {
@@ -627,12 +803,27 @@
   </section>
 
   <section class="screen chat-screen" id="chatScreen">
-    <div class="chat-status-top" id="chatStatusText">Connected in IU Lobby. Say hello!</div>
+    <div class="chat-banner">
+      <div class="peer-identity">
+        <div class="peer-avatar">IU</div>
+        <div>
+          <div class="peer-name-line">Anonymous Student</div>
+          <div class="peer-sub-line" id="chatStatusText">Connected in IU Lobby. Say hello!</div>
+        </div>
+      </div>
+      <div class="chat-quick-actions">
+        <button type="button" class="mini-action-btn end-btn" id="endChatBtn">End Chat</button>
+        <button type="button" class="mini-action-btn" id="findNewTopBtn">Find New</button>
+      </div>
+    </div>
+
     <div class="chat-messages" id="chatMessages"></div>
+
     <div class="chat-bottom">
       <form class="input-row" id="chatForm">
         <input type="text" class="msg-box" id="msgBox" placeholder="Type a message..." autocomplete="off" />
-        <button type="submit" class="send-circle">➤</button>
+        <button type="button" class="backspace-btn" id="backspaceBtn" title="Backspace last character">⌫</button>
+        <button type="submit" class="send-circle" title="Send message">➤</button>
       </form>
       <div class="disconnected-bar" id="disconnectedBar">
         <button type="button" class="home-nav-btn" id="goHomeBtn">Home</button>
@@ -659,6 +850,8 @@
       measurementId: "G-P4JTYJDMLH"
     };
 
+    const REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🔥"];
+
     const homeScreen = document.getElementById("homeScreen");
     const searchScreen = document.getElementById("searchScreen");
     const chatScreen = document.getElementById("chatScreen");
@@ -669,6 +862,7 @@
     const chatMessages = document.getElementById("chatMessages");
     const chatForm = document.getElementById("chatForm");
     const msgBox = document.getElementById("msgBox");
+    const backspaceBtn = document.getElementById("backspaceBtn");
     const disconnectedBar = document.getElementById("disconnectedBar");
     const ageCheck = document.getElementById("ageCheck");
     const startChatBtn = document.getElementById("startChatBtn");
@@ -689,6 +883,7 @@
     let lobbyUnsub = null;
     let isSearching = false;
     let lockingPair = false;
+    let openPickerMsgId = null;
 
     function refreshStartButton() {
       const ready = captchaVerified && ageCheck.checked;
@@ -744,6 +939,19 @@
       e.target.textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
     });
 
+    backspaceBtn.addEventListener("click", () => {
+      const start = msgBox.selectionStart ?? msgBox.value.length;
+      const end = msgBox.selectionEnd ?? msgBox.value.length;
+      if (start !== end) {
+        msgBox.value = msgBox.value.slice(0, start) + msgBox.value.slice(end);
+        msgBox.setSelectionRange(start, start);
+      } else if (start > 0) {
+        msgBox.value = msgBox.value.slice(0, start - 1) + msgBox.value.slice(start);
+        msgBox.setSelectionRange(start - 1, start - 1);
+      }
+      msgBox.focus();
+    });
+
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
@@ -793,6 +1001,7 @@
     async function leaveAll() {
       isSearching = false;
       lockingPair = false;
+      openPickerMsgId = null;
       cleanupListeners();
       await remove(ref(db, `queue/main/${myId}`));
       await remove(ref(db, `matched/${myId}`));
@@ -800,6 +1009,23 @@
         await update(ref(db, `rooms/${currentRoomId}`), { ended: true });
         currentRoomId = null;
       }
+    }
+
+    async function toggleReaction(msgId, emoji) {
+      if (!currentRoomId) return;
+      const reactionUserRef = ref(db, `messages/${currentRoomId}/${msgId}/reactions/${emoji}/${myId}`);
+      const snap = await get(reactionUserRef);
+      if (snap.exists()) {
+        await remove(reactionUserRef).catch(() => {});
+      } else {
+        await set(reactionUserRef, true).catch(() => {});
+      }
+      openPickerMsgId = null;
+    }
+
+    async function unsendMessage(msgId) {
+      if (!currentRoomId || !msgId) return;
+      await remove(ref(db, `messages/${currentRoomId}/${msgId}`)).catch(() => {});
     }
 
     function renderMessageItem(msgId, m) {
@@ -819,6 +1045,68 @@
       bubble.textContent = m.text;
       group.appendChild(bubble);
 
+      const reactionsObj = m.reactions || {};
+      const activeReactionEntries = Object.entries(reactionsObj)
+        .map(([emoji, users]) => {
+          const userIds = users && typeof users === "object" ? Object.keys(users) : [];
+          return { emoji, count: userIds.length, iReacted: userIds.includes(myId) };
+        })
+        .filter(item => item.count > 0);
+
+      if (activeReactionEntries.length > 0) {
+        const reactDisplay = document.createElement("div");
+        reactDisplay.className = "reactions-display";
+        activeReactionEntries.forEach(item => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = `reaction-chip ${item.iReacted ? "active-mine" : ""}`;
+          chip.textContent = `${item.emoji} ${item.count}`;
+          chip.addEventListener("click", () => toggleReaction(msgId, item.emoji));
+          reactDisplay.appendChild(chip);
+        });
+        group.appendChild(reactDisplay);
+      }
+
+      const toolsRow = document.createElement("div");
+      toolsRow.className = "msg-tools-row";
+
+      const reactBtn = document.createElement("button");
+      reactBtn.type = "button";
+      reactBtn.className = "react-trigger-btn";
+      reactBtn.textContent = "☺ React";
+
+      const pickerBar = document.createElement("div");
+      pickerBar.className = `emoji-picker-bar ${openPickerMsgId === msgId ? "open" : ""}`;
+
+      REACTION_EMOJIS.forEach(em => {
+        const emBtn = document.createElement("button");
+        emBtn.type = "button";
+        emBtn.className = "emoji-choice-btn";
+        emBtn.textContent = em;
+        emBtn.addEventListener("click", () => toggleReaction(msgId, em));
+        pickerBar.appendChild(emBtn);
+      });
+
+      reactBtn.addEventListener("click", () => {
+        openPickerMsgId = openPickerMsgId === msgId ? null : msgId;
+        pickerBar.classList.toggle("open", openPickerMsgId === msgId);
+      });
+
+      toolsRow.appendChild(reactBtn);
+      toolsRow.appendChild(pickerBar);
+
+      if (isMe) {
+        const unsendBtn = document.createElement("button");
+        unsendBtn.type = "button";
+        unsendBtn.className = "unsend-btn";
+        unsendBtn.textContent = "Delete";
+        unsendBtn.title = "Delete this sent message";
+        unsendBtn.addEventListener("click", () => unsendMessage(msgId));
+        toolsRow.appendChild(unsendBtn);
+      }
+
+      group.appendChild(toolsRow);
+
       if (isMe) {
         const seenEl = document.createElement("div");
         seenEl.className = `seen-label ${m.seen ? "is-seen" : ""}`;
@@ -829,18 +1117,27 @@
       chatMessages.appendChild(group);
     }
 
+    function addWelcomeNote() {
+      const note = document.createElement("div");
+      note.className = "welcome-note";
+      note.textContent = "Someone is here! Start your conversation.";
+      chatMessages.appendChild(note);
+    }
+
     function openRoom(roomId) {
       if (!roomId || currentRoomId === roomId) return;
       isSearching = false;
       lockingPair = false;
+      openPickerMsgId = null;
       currentRoomId = roomId;
       cleanupListeners();
 
       chatMessages.innerHTML = "";
+      addWelcomeNote();
       chatForm.classList.remove("hidden");
       disconnectedBar.classList.remove("active");
       chatStatusText.classList.remove("disconnected");
-      chatStatusText.textContent = "Connected in IU Lobby. Say hello!";
+      chatStatusText.textContent = "Connected in IU Lobby";
       showScreen(chatScreen);
       setTimeout(() => msgBox.focus(), 100);
 
@@ -850,7 +1147,7 @@
       roomUnsub = onValue(roomRef, (snap) => {
         const data = snap.val();
         if (!data || data.ended) {
-          chatStatusText.textContent = "Stranger has disconnected.";
+          chatStatusText.textContent = "Stranger disconnected.";
           chatStatusText.classList.add("disconnected");
           chatForm.classList.add("hidden");
           disconnectedBar.classList.add("active");
@@ -861,12 +1158,13 @@
         if (partnerSession) {
           chatStatusText.innerHTML = `Connected in IU Lobby <span class="partner-session-chip">Session ${partnerSession}</span>`;
         } else {
-          chatStatusText.textContent = "Connected in IU Lobby. Say hello!";
+          chatStatusText.textContent = "Connected in IU Lobby";
         }
       });
 
       msgsUnsub = onValue(ref(db, `messages/${roomId}`), async (snap) => {
         chatMessages.innerHTML = "";
+        addWelcomeNote();
         if (!snap.exists()) return;
 
         const entries = Object.entries(snap.val());
@@ -955,9 +1253,21 @@
       });
     }
 
+    async function endCurrentChat() {
+      if (currentRoomId) {
+        await update(ref(db, `rooms/${currentRoomId}`), { ended: true }).catch(() => {});
+      }
+      chatStatusText.textContent = "Stranger disconnected.";
+      chatStatusText.classList.add("disconnected");
+      chatForm.classList.add("hidden");
+      disconnectedBar.classList.add("active");
+    }
+
     startChatBtn.addEventListener("click", beginSearch);
     document.getElementById("nextBtn").addEventListener("click", beginSearch);
+    document.getElementById("findNewTopBtn").addEventListener("click", beginSearch);
     document.getElementById("findNewBtn").addEventListener("click", beginSearch);
+    document.getElementById("endChatBtn").addEventListener("click", endCurrentChat);
 
     document.getElementById("cancelSearchBtn").addEventListener("click", async () => {
       await leaveAll();
